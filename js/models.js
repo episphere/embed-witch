@@ -8,10 +8,11 @@ export async function fetchModels() {
     limit: '50',
   });
 
+  const expand = '&expand[]=safetensors';
   const [featureExtraction, sentenceSimilarity] = await Promise.all([
-    fetch(`${HF_API}?${params}&pipeline_tag=feature-extraction`)
+    fetch(`${HF_API}?${params}&pipeline_tag=feature-extraction${expand}`)
       .then(r => r.ok ? r.json() : []),
-    fetch(`${HF_API}?${params}&pipeline_tag=sentence-similarity`)
+    fetch(`${HF_API}?${params}&pipeline_tag=sentence-similarity${expand}`)
       .then(r => r.ok ? r.json() : []),
   ]);
 
@@ -26,6 +27,7 @@ export async function fetchModels() {
       id: m.id,
       downloads: m.downloads ?? 0,
       likes: m.likes ?? 0,
+      params: m.safetensors?.total ?? null,
     });
   }
 

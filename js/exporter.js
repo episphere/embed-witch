@@ -4,24 +4,20 @@ export function toJSON(results) {
 
 export function toCSV(results) {
   if (results.length === 0) return '';
-  const dim = results[0].embedding.length;
-  const header = ['text', ...Array.from({ length: dim }, (_, i) => `dim_${i}`)];
   const rows = results.map(r => {
     const escaped = '"' + r.text.replace(/"/g, '""') + '"';
     return [escaped, ...r.embedding].join(',');
   });
-  return [header.join(','), ...rows].join('\n');
+  return rows.join('\n');
 }
 
 export function toTSV(results) {
   if (results.length === 0) return '';
-  const dim = results[0].embedding.length;
-  const header = ['text', ...Array.from({ length: dim }, (_, i) => `dim_${i}`)];
   const rows = results.map(r => {
     const escaped = r.text.replace(/\t/g, ' ').replace(/\n/g, ' ');
     return [escaped, ...r.embedding].join('\t');
   });
-  return [header.join('\t'), ...rows].join('\n');
+  return rows.join('\n');
 }
 
 export function toNPY(results) {

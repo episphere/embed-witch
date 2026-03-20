@@ -45,7 +45,15 @@ export function populateDropdown(models) {
     const dl = m.downloads >= 1000
       ? Math.round(m.downloads / 1000) + 'k'
       : m.downloads;
-    opt.textContent = `${m.id} (${dl} downloads)`;
+    let size = '';
+    if (m.params != null) {
+      if (m.params >= 1e9) size = (m.params / 1e9).toFixed(1) + 'B';
+      else if (m.params >= 1e6) size = Math.round(m.params / 1e6) + 'M';
+      else if (m.params >= 1e3) size = Math.round(m.params / 1e3) + 'K';
+      else size = m.params + '';
+    }
+    const sizeLabel = size ? ` | ${size} params` : '';
+    opt.textContent = `${m.id} (${dl} downloads${sizeLabel})`;
     select.appendChild(opt);
   }
 
