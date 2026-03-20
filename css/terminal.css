@@ -37,7 +37,6 @@ body {
   color: var(--fg);
   margin-bottom: 20px;
   text-align: center;
-  overflow-x: auto;
 }
 
 /* Sections */
