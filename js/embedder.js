@@ -45,6 +45,9 @@ export async function embed(texts, onItem) {
   const results = [];
 
   for (let i = 0; i < texts.length; i++) {
+    // Yield to the event loop so the browser can repaint (progress bar, etc.)
+    await new Promise(r => setTimeout(r, 0));
+
     const text = texts[i];
     const output = await extractor(text, { pooling: 'mean', normalize: true });
     const embedding = Array.from(output.data);

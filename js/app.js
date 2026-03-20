@@ -99,15 +99,21 @@ document.getElementById('embed-btn').addEventListener('click', async () => {
   log(`Embedding ${texts.length} text(s)...`);
   document.getElementById('embed-btn').disabled = true;
   hideSection('export-section');
+  showSection('progress-section');
+  updateProgress(0, `Embedding 0/${texts.length}`);
 
   try {
     currentResults = await embed(texts, (done, total) => {
-      log(`  Embedded ${done}/${total}`);
+      const pct = Math.round((done / total) * 100);
+      updateProgress(pct, `Embedding ${done}/${total}`);
     });
 
+    updateProgress(100, 'Done');
+    hideSection('progress-section');
     log(`Complete! ${currentResults.length} embeddings generated (${currentResults[0].embedding.length} dimensions).`, 'success');
     showSection('export-section');
   } catch (err) {
+    hideSection('progress-section');
     log('Embedding failed: ' + err.message, 'error');
   }
 

@@ -70,6 +70,7 @@ section {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  margin-top: 8px;
 }
 
 /* Select */
