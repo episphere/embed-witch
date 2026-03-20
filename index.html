@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embedding Witch</title>
+  <link rel="stylesheet" href="css/terminal.css">
+</head>
+<body>
+  <div id="terminal">
+    <header>
+<pre id="banner">
+ ╔═══════════════════════════════════════════════════════╗
+ ║                                                       ║
+ ║   ███████╗███╗   ███╗██████╗ ███████╗██████╗          ║
+ ║   ██╔════╝████╗ ████║██╔══██╗██╔════╝██╔══██╗         ║
+ ║   █████╗  ██╔████╔██║██████╔╝█████╗  ██║  ██║         ║
+ ║   ██╔══╝  ██║╚██╔╝██║██╔══██╗██╔══╝  ██║  ██║         ║
+ ║   ███████╗██║ ╚═╝ ██║██████╔╝███████╗██████╔╝         ║
+ ║   ╚══════╝╚═╝     ╚═╝╚═════╝ ╚══════╝╚═════╝          ║
+ ║                                                       ║
+ ║        ██╗    ██╗██╗████████╗ ██████╗██╗  ██╗         ║
+ ║        ██║    ██║██║╚══██╔══╝██╔════╝██║  ██║         ║
+ ║        ██║ █╗ ██║██║   ██║   ██║     ███████║         ║
+ ║        ██║███╗██║██║   ██║   ██║     ██╔══██║         ║
+ ║        ╚███╔███╔╝██║   ██║   ╚██████╗██║  ██║         ║
+ ║         ╚══╝╚══╝ ╚═╝   ╚═╝    ╚═════╝╚═╝  ╚═╝         ║
+ ║                                                       ║
+ ║   ~ Local embeddings in your browser ~                ║
+ ║                                                       ║
+ ╚═══════════════════════════════════════════════════════╝
+</pre>
+    </header>
+
+    <!-- Model Selection -->
+    <section id="model-section">
+      <div class="prompt">&gt; Select embedding model:</div>
+      <div class="row">
+        <select id="model-select" disabled>
+          <option>Loading models...</option>
+        </select>
+        <button id="load-model-btn" disabled>[ Load Model ]</button>
+      </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <section id="progress-section" class="hidden">
+      <div id="progress-bar"></div>
+      <div id="progress-label"></div>
+    </section>
+
+    <!-- Input Section -->
+    <section id="input-section" class="hidden">
+      <div class="prompt">&gt; Input text to embed:</div>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="text-tab">[ Text Input ]</button>
+        <button class="tab-btn" data-tab="file-tab">[ File Upload ]</button>
+      </div>
+      <div id="text-tab" class="tab-content active">
+        <textarea id="text-input" rows="8" placeholder="Enter text here... (one entry per line, or use split mode below)"></textarea>
+      </div>
+      <div id="file-tab" class="tab-content">
+        <label class="file-label" for="file-input">[ Choose File ]</label>
+        <input type="file" id="file-input" accept=".txt,.csv,.tsv,.md">
+        <span id="file-name">No file selected</span>
+      </div>
+      <div class="row">
+        <label for="split-mode">Split by:</label>
+        <select id="split-mode">
+          <option value="lines">Lines</option>
+          <option value="paragraphs">Paragraphs</option>
+          <option value="whole">Whole text</option>
+        </select>
+        <button id="embed-btn">[ Start Embedding ]</button>
+      </div>
+    </section>
+
+    <!-- Log Output -->
+    <section id="log-section">
+      <div class="prompt">&gt; Log output:<span class="cursor">_</span></div>
+      <div id="log-output"></div>
+    </section>
+
+    <!-- Export Buttons -->
+    <section id="export-section" class="hidden">
+      <div class="prompt">&gt; Export embeddings:</div>
+      <div class="row">
+        <button class="export-btn" data-format="json">[ JSON ]</button>
+        <button class="export-btn" data-format="csv">[ CSV ]</button>
+        <button class="export-btn" data-format="tsv">[ TSV ]</button>
+        <button class="export-btn" data-format="npy">[ NPY ]</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
