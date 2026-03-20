@@ -55,14 +55,6 @@ section {
   color: var(--fg-bright);
 }
 
-/* Cursor blink */
-.cursor {
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
 
 /* Row layout */
 .row {
