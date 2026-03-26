@@ -2,7 +2,7 @@ import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers
 
 let extractor = null;
 
-export async function loadModel(modelId, onProgress) {
+export async function loadModel(modelId, onProgress, options = {}) {
   extractor = null;
 
   const progressCallback = (event) => {
@@ -22,10 +22,14 @@ export async function loadModel(modelId, onProgress) {
   const dtypes = ['q8', 'fp32'];
   for (let i = 0; i < dtypes.length; i++) {
     try {
-      extractor = await pipeline('feature-extraction', modelId, {
+      const pipelineOpts = {
         dtype: dtypes[i],
         progress_callback: progressCallback,
-      });
+      };
+      if (options.subfolder !== undefined) {
+        pipelineOpts.subfolder = options.subfolder;
+      }
+      extractor = await pipeline('feature-extraction', modelId, pipelineOpts);
       break;
     } catch (e) {
       if (i < dtypes.length - 1) {

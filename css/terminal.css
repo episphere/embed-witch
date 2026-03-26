@@ -15,6 +15,19 @@
   padding: 0;
 }
 
+#github-link {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  color: var(--fg-dim);
+  transition: color 0.2s;
+  z-index: 100;
+}
+
+#github-link:hover {
+  color: var(--fg-bright);
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
@@ -74,6 +87,10 @@ select {
   font-size: inherit;
   cursor: pointer;
   min-width: 200px;
+  max-width: 600px;
+  width: 600px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 select:focus {
@@ -220,6 +237,50 @@ input[type="file"] {
 
 /* Label */
 label {
+  color: var(--fg-dim);
+}
+
+/* Checkbox */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.checkbox-label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--fg-dim);
+  background: var(--bg);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.checkbox-label input[type="checkbox"]::after {
+  content: ' ';
+  color: var(--fg);
+  font-size: 12px;
+}
+
+.checkbox-label input[type="checkbox"]:checked::after {
+  content: 'x';
+}
+
+.checkbox-label input[type="checkbox"]:hover {
+  border-color: var(--fg);
+}
+
+/* Unverified model options */
+.unverified-option {
   color: var(--fg-dim);
 }
 

@@ -35,9 +35,11 @@ export function updateProgress(pct, label = '') {
   labelEl.textContent = label;
 }
 
-export function populateDropdown(models) {
+export function populateDropdown(verified, unverified, showUnverified) {
   const select = document.getElementById('model-select');
   select.innerHTML = '';
+
+  const models = showUnverified ? [...verified, ...unverified] : verified;
 
   for (const m of models) {
     const opt = document.createElement('option');
@@ -53,7 +55,9 @@ export function populateDropdown(models) {
       else size = m.params + '';
     }
     const sizeLabel = size ? ` | ${size} params` : '';
-    opt.textContent = `${m.id} (${dl} downloads${sizeLabel})`;
+    const prefix = (!m.verified && showUnverified) ? '[?] ' : '';
+    opt.textContent = `${prefix}${m.id} (${dl} downloads${sizeLabel})`;
+    if (!m.verified) opt.classList.add('unverified-option');
     select.appendChild(opt);
   }
 

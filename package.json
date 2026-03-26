@@ -1,0 +1,24 @@
+{
+  "name": "embedding-witch-demo",
+  "version": "1.0.0",
+  "description": "A browser-based tool for generating text embeddings using local HuggingFace models. No server required - everything runs client-side.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test-models.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/episphere/embed-witch.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/episphere/embed-witch/issues"
+  },
+  "homepage": "https://github.com/episphere/embed-witch#readme",
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1"
+  }
+}

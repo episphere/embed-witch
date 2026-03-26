@@ -4,6 +4,16 @@ import { toJSON, toCSV, toTSV, toNPY, downloadFile } from './exporter.js';
 import { log, updateProgress, populateDropdown, showSection, hideSection, getInputTexts } from './ui.js';
 
 let currentResults = null;
+let modelData = { verified: [], unverified: [] };
+
+function getAllModels() {
+  return [...modelData.verified, ...modelData.unverified];
+}
+
+function refreshDropdown() {
+  const showUnverified = document.getElementById('show-unverified').checked;
+  populateDropdown(modelData.verified, modelData.unverified, showUnverified);
+}
 
 // --- Init ---
 async function init() {
@@ -11,13 +21,17 @@ async function init() {
   log('Fetching compatible models from HuggingFace...');
 
   try {
-    const models = await fetchModels();
-    populateDropdown(models);
-    log(`Found ${models.length} compatible models.`, 'success');
+    modelData = await fetchModels();
+    refreshDropdown();
+    const total = modelData.verified.length + modelData.unverified.length;
+    log(`Found ${total} compatible models (${modelData.verified.length} verified).`, 'success');
   } catch (err) {
     log('Failed to fetch models: ' + err.message, 'error');
   }
 }
+
+// --- Show unverified toggle ---
+document.getElementById('show-unverified').addEventListener('change', refreshDropdown);
 
 // --- Load Model ---
 document.getElementById('load-model-btn').addEventListener('click', async () => {
@@ -32,6 +46,13 @@ document.getElementById('load-model-btn').addEventListener('click', async () => 
 
   log(`Loading model: ${modelId}...`);
 
+  // Find model config for potential custom subfolder
+  const modelInfo = getAllModels().find(m => m.id === modelId);
+  const options = {};
+  if (modelInfo && modelInfo.onnxSubfolder !== undefined) {
+    options.subfolder = modelInfo.onnxSubfolder;
+  }
+
   try {
     await loadModel(modelId, (event) => {
       if (event.status === 'initiate') {
@@ -43,7 +64,7 @@ document.getElementById('load-model-btn').addEventListener('click', async () => 
       } else if (event.status === 'ready') {
         updateProgress(100, 'Ready');
       }
-    });
+    }, options);
 
     log('Model loaded and ready!', 'success');
     hideSection('progress-section');

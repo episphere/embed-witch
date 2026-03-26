@@ -1,0 +1,193 @@
+[
+  {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "downloads": 206994378,
+    "params": 22713728,
+    "modelId": "sentence-transformers/all-MiniLM-L6-v2",
+    "status": "PASS",
+    "dtype": "fp32",
+    "dimensions": 384
+  },
+  {
+    "id": "BAAI/bge-small-en-v1.5",
+    "downloads": 10260932,
+    "params": 33360512,
+    "modelId": "BAAI/bge-small-en-v1.5",
+    "status": "PASS",
+    "dtype": "fp32",
+    "dimensions": 384
+  },
+  {
+    "id": "sentence-transformers/paraphrase-MiniLM-L6-v2",
+    "downloads": 4475347,
+    "params": 22713728,
+    "modelId": "sentence-transformers/paraphrase-MiniLM-L6-v2",
+    "status": "PASS",
+    "dtype": "fp32",
+    "dimensions": 384
+  },
+  {
+    "id": "sentence-transformers/all-MiniLM-L12-v2",
+    "downloads": 4105602,
+    "params": 33360512,
+    "modelId": "sentence-transformers/all-MiniLM-L12-v2",
+    "status": "PASS",
+    "dtype": "fp32",
+    "dimensions": 384
+  },
+  {
+    "id": "opensearch-project/opensearch-neural-sparse-encoding-doc-v2-distill",
+    "downloads": 1328404,
+    "params": 66985530,
+    "modelId": "opensearch-project/opensearch-neural-sparse-encoding-doc-v2-distill",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-doc-v2-distill/resolve/main/onnx/model.onnx\"."
+  },
+  {
+    "id": "unslothai/1",
+    "downloads": 1305800,
+    "params": 0,
+    "modelId": "unslothai/1",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/unslothai/1/resolve/main/tokenizer.json\"."
+  },
+  {
+    "id": "kyutai/mimi",
+    "downloads": 1270030,
+    "params": 96151393,
+    "modelId": "kyutai/mimi",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/kyutai/mimi/resolve/main/tokenizer.json\"."
+  },
+  {
+    "id": "unslothai/repeat",
+    "downloads": 1173921,
+    "params": 0,
+    "modelId": "unslothai/repeat",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/unslothai/repeat/resolve/main/tokenizer_config.json\"."
+  },
+  {
+    "id": "cointegrated/rubert-tiny2",
+    "downloads": 1035858,
+    "params": 29378550,
+    "modelId": "cointegrated/rubert-tiny2",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/cointegrated/rubert-tiny2/resolve/main/onnx/model.onnx\"."
+  },
+  {
+    "id": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+    "downloads": 987641,
+    "params": 22713728,
+    "modelId": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+    "status": "PASS",
+    "dtype": "fp32",
+    "dimensions": 384
+  },
+  {
+    "id": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+    "downloads": 977837,
+    "params": 17390336,
+    "modelId": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+    "status": "PASS",
+    "dtype": "fp32",
+    "dimensions": 384
+  },
+  {
+    "id": "sentence-transformers/msmarco-MiniLM-L12-cos-v5",
+    "downloads": 931236,
+    "params": 33360512,
+    "modelId": "sentence-transformers/msmarco-MiniLM-L12-cos-v5",
+    "status": "PASS",
+    "dtype": "fp32",
+    "dimensions": 384
+  },
+  {
+    "id": "thenlper/gte-small",
+    "downloads": 850281,
+    "params": 33360512,
+    "modelId": "thenlper/gte-small",
+    "status": "PASS",
+    "dtype": "fp32",
+    "dimensions": 384
+  },
+  {
+    "id": "sentence-transformers-testing/stsb-bert-tiny-safetensors",
+    "downloads": 727790,
+    "params": 4385920,
+    "modelId": "sentence-transformers-testing/stsb-bert-tiny-safetensors",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/sentence-transformers-testing/stsb-bert-tiny-safetensors/resolve/main/onnx/model.onnx\"."
+  },
+  {
+    "id": "sentence-transformers/all-distilroberta-v1",
+    "downloads": 605351,
+    "params": 82118914,
+    "modelId": "sentence-transformers/all-distilroberta-v1",
+    "status": "PASS",
+    "dtype": "fp32",
+    "dimensions": 768
+  },
+  {
+    "id": "unslothai/other",
+    "downloads": 565122,
+    "params": 0,
+    "modelId": "unslothai/other",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/unslothai/other/resolve/main/tokenizer.json\"."
+  },
+  {
+    "id": "unslothai/vram-16",
+    "downloads": 541221,
+    "params": 0,
+    "modelId": "unslothai/vram-16",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/unslothai/vram-16/resolve/main/tokenizer_config.json\"."
+  },
+  {
+    "id": "unslothai/lambda",
+    "downloads": 438041,
+    "params": 0,
+    "modelId": "unslothai/lambda",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/unslothai/lambda/resolve/main/tokenizer_config.json\"."
+  },
+  {
+    "id": "descript/dac_44khz",
+    "downloads": 419304,
+    "params": 76620777,
+    "modelId": "descript/dac_44khz",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/descript/dac_44khz/resolve/main/tokenizer.json\"."
+  },
+  {
+    "id": "mixedbread-ai/mxbai-edge-colbert-v0-17m",
+    "downloads": 376412,
+    "params": 16797952,
+    "modelId": "mixedbread-ai/mxbai-edge-colbert-v0-17m",
+    "status": "FAIL",
+    "stage": "load",
+    "dtype": "fp32",
+    "error": "Could not locate file: \"https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-17m/resolve/main/onnx/model.onnx\"."
+  }
+]
